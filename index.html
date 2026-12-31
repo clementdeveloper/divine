@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Divine</title>
+<meta name="description" content="Divine is a co-op horror game for Meta Quest by Intrusion. How to play, every monster and the controls.">
+<meta property="og:title" content="Divine">
+<meta property="og:description" content="A co-op horror game for Meta Quest by Intrusion.">
+<meta property="og:image" content="https://intrusionvr.github.io/divine/img/icon.png">
+<meta name="theme-color" content="#1c0806">
+<link rel="icon" href="img/icon-small.png">
+<style>
+@font-face { font-family: Anton; src: url(anton-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Barlow; font-weight: 400; src: url(barlow-semi-condensed-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Barlow; font-weight: 600; src: url(barlow-semi-condensed-latin-600-normal.woff2) format("woff2"); font-display: swap; }
+:root { --bone: #f3ebe0; --lamp: #ffc45e; --line: #4a3a30; --pad: clamp(20px, 5vw, 64px); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; background: #1c0806; }
+body { color: var(--bone); font: 400 1.25rem/1.5 Barlow, sans-serif; background: #e0604c url(img/brick.webp) center top / 520px; background-blend-mode: multiply; position: relative; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: radial-gradient(circle 420px at var(--x, 50%) var(--y, 22%), #0000, #0a0201d9); }
+body { isolation: isolate; }
+h1, h2, h3, .btn, nav { font-family: Anton, Impact, sans-serif; font-weight: 400; line-height: 1.1; }
+h2 { font-size: 2.6rem; color: #fff; margin-bottom: 1rem; }
+h3 { font-size: 1.4rem; }
+p { max-width: 62ch; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 4px solid #35d8ff; outline-offset: 3px; }
+nav { position: sticky; top: 0; z-index: 2; background: #000; }
+nav div { max-width: 1120px; margin: 0 auto; padding: 0 var(--pad); display: flex; gap: clamp(1rem, 3vw, 2.2rem); overflow-x: auto; white-space: nowrap; }
+nav a { text-decoration: none; padding: 1.1rem 0; font-size: 1.1rem; }
+nav a:hover { color: var(--lamp); }
+nav a:last-child { margin-left: auto; }
+header { max-width: 1120px; margin: 0 auto; padding: clamp(40px, 7vw, 84px) var(--pad); display: grid; grid-template-columns: 1fr minmax(200px, 360px); gap: clamp(24px, 5vw, 64px); align-items: center; }
+header img { border: 5px solid #fff; border-radius: 14px; }
+h1 { font-size: clamp(4.6rem, 13vw, 9rem); line-height: 1; color: #fff; }
+header p { font-size: 1.55rem; line-height: 1.35; font-weight: 600; margin: .8rem 0 1.6rem; max-width: 27ch; text-shadow: 0 0 10px #000, 0 0 3px #000; }
+.btn { display: inline-block; background: #fff; color: #000; font-size: 1.5rem; line-height: 1; text-decoration: none; padding: 1rem 1.5rem 1.1rem; border-radius: 8px; }
+.btn:hover { background: var(--lamp); }
+main { max-width: 1120px; margin: 0 auto; background: #000; }
+section { padding: clamp(36px, 5vw, 60px) var(--pad); border-top: 2px solid var(--line); }
+section:first-child { border: 0; }
+dl div { display: grid; grid-template-columns: minmax(8rem, 13rem) 1fr; gap: 1rem; padding: .55rem 0; border-bottom: 1px solid var(--line); }
+dl div:last-child { border: 0; }
+dt { font-weight: 600; color: var(--lamp); }
+.steps { padding-left: 1.5em; display: grid; gap: .8rem; }
+.steps li { max-width: 62ch; padding-left: .4em; }
+.steps li::marker { font: 400 1.3rem Anton, sans-serif; color: var(--lamp); }
+b { font-weight: 600; color: #fff; }
+.beasts { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4rem 2rem; margin-top: 2rem; }
+.beasts img { width: 100%; height: 170px; object-fit: contain; }
+.beasts h3 { color: var(--c); margin: .8rem 0 .2rem; }
+.beasts p { line-height: 1.35; }
+.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.shots img { border-radius: 8px; width: 100%; }
+.shots figcaption { font-size: 1.1rem; margin-top: .5rem; line-height: 1.35; }
+footer { max-width: 1120px; margin: 0 auto; background: #000; border-top: 2px solid var(--line); padding: 1.6rem var(--pad) 2.4rem; }
+@media (max-width: 760px) {
+  body { font-size: 1.15rem; background-size: 380px; }
+  dl div { grid-template-columns: 6.4rem 1fr; gap: .8rem; }
+  header { grid-template-columns: 1fr; } header img { order: -1; width: 210px; }
+  .beasts { grid-template-columns: 1fr; gap: 1.6rem; }
+  .beasts li { display: grid; grid-template-columns: 104px 1fr; column-gap: 1.1rem; align-items: center; }
+  .beasts picture { grid-row: span 2; } .beasts img { height: 96px; } .beasts h3 { align-self: end; margin: 0; } .beasts p { align-self: start; }
+  .shots { grid-template-columns: 1fr; }
+  nav a:last-child { margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<nav><div><a href="#about">About</a><a href="#play">How to play</a><a href="#monsters">Monsters</a><a href="#controls">Controls</a><a href="https://discord.gg/XMR5CZt9xj">Discord</a></div></nav>
+<header>
+  <div>
+    <h1>DIVINE</h1>
+    <p>A horror game for Meta Quest. Run from room to room with your friends and learn how to survive each monster.</p>
+    <a class="btn" href="https://discord.gg/XMR5CZt9xj">Join the Discord</a>
+  </div>
+  <img src="img/icon.png" alt="The Divine player: a black figure with a square head and crosses for eyes, in front of a red brick cross" width="1024" height="1024">
+</header>
+<main>
+<section id="about">
+  <h2>About</h2>
+  <dl>
+    <div><dt>Headset</dt><dd>Meta Quest</dd></div>
+    <div><dt>Players</dt><dd>Play alone or online in groups of up to 6. Lobbies hold 12 people and have voice chat.</dd></div>
+    <div><dt>Release</dt><dd>Not out yet. News comes to the Discord first.</dd></div>
+    <div><dt>Made by</dt><dd>Intrusion</dd></div>
+    <div><dt>Inspired by</dt><dd>Grace on Roblox</dd></div>
+  </dl>
+</section>
+<section id="play">
+  <h2>How to play</h2>
+  <ol class="steps">
+    <li><b>Step into a vault.</b> Meet people in the lobby and pick a vault for 2, 4 or 6 players. The door shuts and you all drop into the first room.</li>
+    <li><b>Reach the next safe room.</b> You have two and a half minutes. Pull levers, slide under planks and kick off walls to get there.</li>
+    <li><b>Follow each monster's rule.</b> Every monster can be survived if you know what to do.</li>
+    <li><b>Pick a card in the safe room.</b> Cards change the next rooms. Harder cards pay more coins, and you can skip them.</li>
+    <li><b>Bring your friends back.</b> If you die, you return when someone reaches the next safe room. If everyone dies, you all start again from the last one.</li>
+  </ol>
+</section>
+<section id="monsters">
+  <h2>Monsters</h2>
+  <p>There are 15. This is how to survive each one.</p>
+  <ul class="beasts">
+    <li style="--c:#ff6a1f"><picture><source srcset="img/bell-still.webp" media="(prefers-reduced-motion: reduce)"><img src="img/bell.webp" alt="" loading="lazy"></picture><h3>The Bell</h3><p>The lamps flicker first. Get in the hiding hole until it has passed.</p></li>
+    <li style="--c:#6cc4ff"><picture><source srcset="img/candle-still.webp" media="(prefers-reduced-motion: reduce)"><img src="img/candle.webp" alt="" loading="lazy"></picture><h3>The Candle</h3><p>Don't look at it.</p></li>
+    <li style="--c:#74ff2e"><picture><source srcset="img/censer-still.webp" media="(prefers-reduced-motion: reduce)"><img src="img/censer.webp" alt="" loading="lazy"></picture><h3>The Censer</h3><p>Stand against the wall while it swings past.</p></li>
+    <li style="--c:#b45cff"><picture><source srcset="img/kneeler-still.webp" media="(prefers-reduced-motion: reduce)"><img src="img/kneeler.webp" alt="" loading="lazy"></picture><h3>The Kneeler</h3><p>Kneel and don't move.</p></li>
+    <li style="--c:#ffb21a"><picture><source srcset="img/saint-still.webp" media="(prefers-reduced-motion: reduce)"><img src="img/saint.webp" alt="" loading="lazy"></picture><h3>The Saint</h3><p>Keep looking at it. It moves when you look away.</p></li>
+    <li style="--c:#22d4ff"><picture><source srcset="img/sexton-still.webp" media="(prefers-reduced-motion: reduce)"><img src="img/sexton.webp" alt="" loading="lazy"></picture><h3>The Sexton</h3><p>Shine your light on him.</p></li>
+    <li style="--c:#ffffff"><picture><source srcset="img/watcher-still.webp" media="(prefers-reduced-motion: reduce)"><img src="img/watcher.webp" alt="" loading="lazy"></picture><h3>The Watcher</h3><p>Stay behind a pillar, out of its light.</p></li>
+    <li style="--c:#7dffc4"><picture><source srcset="img/moth-still.webp" media="(prefers-reduced-motion: reduce)"><img src="img/moth.webp" alt="" loading="lazy"></picture><h3>The Moth</h3><p>Turn your light off.</p></li>
+    <li style="--c:#ff5252"><picture><source srcset="img/judge-still.webp" media="(prefers-reduced-motion: reduce)"><img src="img/judge.webp" alt="" loading="lazy"></picture><h3>The Judge</h3><p>Put both hands up.</p></li>
+    <li style="--c:#ffffff"><picture><source srcset="img/vermin-still.webp" media="(prefers-reduced-motion: reduce)"><img src="img/vermin.webp" alt="" loading="lazy"></picture><h3>The Rat King</h3><p>Run and don't stop.</p></li>
+    <li style="--c:#ff5aa2"><picture><source srcset="img/seamstress-still.webp" media="(prefers-reduced-motion: reduce)"><img src="img/seamstress.webp" alt="" loading="lazy"></picture><h3>The Seamstress</h3><p>Duck the high thread and jump the low one.</p></li>
+    <li style="--c:#7896ff"><picture><source srcset="img/echo-still.webp" media="(prefers-reduced-motion: reduce)"><img src="img/echo.webp" alt="" loading="lazy"></picture><h3>The Echo</h3><p>It mirrors you, so keep to one side.</p></li>
+    <li style="--c:#2bffa0"><picture><source srcset="img/peeper-still.webp" media="(prefers-reduced-motion: reduce)"><img src="img/peeper.webp" alt="" loading="lazy"></picture><h3>The Peepers</h3><p>Shut every eye with your light.</p></li>
+    <li style="--c:#f264ff"><picture><source srcset="img/puppet-still.webp" media="(prefers-reduced-motion: reduce)"><img src="img/puppet.webp" alt="" loading="lazy"></picture><h3>The Puppet</h3><p>Freeze when it looks at you.</p></li>
+    <li style="--c:#ffa26b"><picture><source srcset="img/leech-still.webp" media="(prefers-reduced-motion: reduce)"><img src="img/leech.webp" alt="" loading="lazy"></picture><h3>The Leech</h3><p>Shake your head until it lets go.</p></li>
+  </ul>
+</section>
+<section id="controls">
+  <h2>Controls</h2>
+  <dl><div><dt>Move</dt><dd>Left stick</dd></div><div><dt>Turn</dt><dd>Right stick</dd></div><div><dt>Sprint</dt><dd>Left trigger</dd></div><div><dt>Jump</dt><dd>A</dd></div><div><dt>Slide or crouch</dt><dd>Right trigger, or B</dd></div><div><dt>Wall kick</dt><dd>Press jump again next to a wall</dd></div><div><dt>Light on or off</dt><dd>X</dd></div></dl>
+</section>
+<section>
+  <h2>Pictures</h2>
+  <div class="shots">
+    <figure><img src="img/lobby.jpg" alt="Another player with a pink outline standing in the brick lobby in front of the hanging bell" loading="lazy" width="1280" height="720"><figcaption>The lobby</figcaption></figure>
+    <figure><img src="img/vault.jpg" alt="Inside a gold vault with the bars shut" loading="lazy" width="1280" height="720"><figcaption>A vault, just before it drops you</figcaption></figure>
+    <figure><img src="img/saint-room.jpg" alt="The Saint floating in a brick hallway" loading="lazy" width="1280" height="720"><figcaption>The Saint in a hallway</figcaption></figure>
+  </div>
+</section>
+</main>
+<footer>Divine by Intrusion</footer>
+<script>
+const s = document.body.style;
+if (matchMedia('(pointer: fine)').matches) addEventListener('pointermove', e => { s.setProperty('--x', e.clientX + 'px'); s.setProperty('--y', e.clientY + 'px'); }, { passive: true });
+</script>
+</body>
+</html>
